@@ -1,0 +1,33 @@
+public class Cuenta {
+    private String nombre;
+    private double cuenta;
+
+    public Cuenta(String nombre, double cuenta) {
+        this.nombre = nombre;
+        this.cuenta = cuenta;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public double getCuenta() {
+        return cuenta;
+    }
+
+    public void depositar(double monto) {
+        if (monto <= 0) {
+            System.out.println("Monto inválido");
+            return;
+        }
+        cuenta += monto;
+    }
+
+    public void retirar(double monto) {
+        if (monto <= 0 || monto > cuenta) {
+            System.out.println("Retiro inválido");
+            return;
+        }
+        cuenta -= monto;
+    }
+}
